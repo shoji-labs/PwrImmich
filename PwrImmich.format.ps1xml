@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration>
+  <ViewDefinitions>
+    <!--
+      Find-ImmichAsset returns one flat object per match. `File` is a
+      System.IO.FileInfo for the original on the share - empty when it is not
+      there - and everything else is what Immich knows. Format-List shows the
+      lot.
+    -->
+    <View>
+      <Name>PwrImmich.Asset</Name>
+      <ViewSelectedBy>
+        <TypeName>PwrImmich.Asset</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Taken</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Size</Label><Width>9</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Name</Label><Width>36</Width></TableColumnHeader>
+          <TableColumnHeader><Label>File</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <ScriptBlock>
+                  if ($_.TakenAt) { $_.TakenAt.ToString('yyyy-MM-dd HH:mm') } else { '' }
+                </ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  $bytes = if ($_.File) { $_.File.Length } else { $_.SizeBytes }
+                  if ($null -eq $bytes) { '' }
+                  elseif ($bytes -ge 1GB) { '{0:n1} GB' -f ($bytes / 1GB) }
+                  elseif ($bytes -ge 1MB) { '{0:n1} MB' -f ($bytes / 1MB) }
+                  else { '{0:n0} KB' -f ($bytes / 1KB) }
+                </ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem><PropertyName>FileName</PropertyName></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  if ($_.File) { $_.File.DirectoryName } else { '(not on the share)' }
+                </ScriptBlock>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>
