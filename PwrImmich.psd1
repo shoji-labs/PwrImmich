@@ -38,7 +38,7 @@ AliasesToExport = @()
 
 FormatsToProcess = @('PwrImmich.format.ps1xml')
 
-FileList = 'README.md', 'PwrImmich.format.ps1xml', 'ImmichConfig.ps1'
+FileList = 'README.md', 'PwrImmich.format.ps1xml', 'ImmichConfig.ps1', 'skills/pwrimmich-search/SKILL.md'
 
 PrivateData = @{
     PSData = @{
