@@ -61,8 +61,11 @@ function Connect-Immich {
     Connect-Immich -BaseUrl 'https://photos.example.com' -OnePasswordItem 'immich-api' -PathMap @{
         '/mnt/media/photos' = '\\nas\Photos'
     }
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrimmich/connect-immich
     #>
-    [CmdletBinding(DefaultParameterSetName = 'OnePassword')]
+    [CmdletBinding(DefaultParameterSetName = 'OnePassword', HelpUri = 'https://shoji-labs.github.io/docs/pwrimmich/connect-immich')]
     param(
         [Parameter(Mandatory)]
         [ValidateNotNullOrEmpty()]

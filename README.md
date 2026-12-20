@@ -4,6 +4,8 @@ PowerShell client for Immich whose search results come back **already mapped to
 the original files on your file share**, so a query can be piped straight into anything
 that takes a path.
 
+**Documentation:** [shoji-labs.github.io/docs/pwrimmich](https://shoji-labs.github.io/docs/pwrimmich/). `Get-Help <command> -Online` opens a command's page.
+
 ## Setup
 
 **None.** `Find-ImmichAsset` auto-connects: with no config it uses
