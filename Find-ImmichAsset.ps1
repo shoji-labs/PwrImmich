@@ -111,12 +111,15 @@ function Find-ImmichAsset {
     .EXAMPLE
     # Path-map drift, or originals deleted from the share
     Find-ImmichAsset -First 50 -IncludeMissing | Where-Object { -not $_.File }
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrimmich/find-immichasset
     #>
     # SupportsPaging gives -First, -Skip and -IncludeTotalCount for free, which
     # is what a PowerShell caller expects instead of a bespoke -Limit. Results
     # are also streamed rather than collected, so `| Select-Object -First 5`
     # stops the pipeline after five and no further pages are fetched.
-    [CmdletBinding(SupportsPaging)]
+    [CmdletBinding(SupportsPaging, HelpUri = 'https://shoji-labs.github.io/docs/pwrimmich/find-immichasset')]
     param(
         [Parameter(Position = 0)]
         [string]$Query,
